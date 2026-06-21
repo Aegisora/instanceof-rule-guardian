@@ -18,4 +18,22 @@ class InstanceofRuleGuardianTest extends TestCase
             new Guardian()
         );
     }
+
+    /**
+     * @dataProvider getSuccessfullyCheckProvidedData
+     * @param mixed $value
+     */
+    public function testSuccessfullyCheck(
+        $value,
+        string $expectedClassName
+    ): void {
+        $this->expectNotToPerformAssertions();
+
+        $this->guardian->check($value, $expectedClassName);
+    }
+
+    public function getSuccessfullyCheckProvidedData(): array
+    {
+        return [];
+    }
 }
