@@ -22,6 +22,7 @@ class InstanceofRuleGuardian
     }
 
     /**
+     * @param mixed $value
      * @throws ExecutingCheckException
      * @throws ExecutingRuleException
      * @throws NotInstanceofException
