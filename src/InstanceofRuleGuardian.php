@@ -33,7 +33,11 @@ class InstanceofRuleGuardian
         ?Throwable $exception = null
     ): void {
         try {
-            $this->guardian->check($value, InstanceofRule::create($targetClassName), $exception);
+            $this->guardian->check(
+                $value,
+                InstanceofRule::create($targetClassName),
+                $exception
+            );
         } catch (GuardianExecutingRuleException $exception) {
             throw new ExecutingRuleException(
                 $exception->getMessage(),
