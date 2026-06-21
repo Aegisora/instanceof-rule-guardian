@@ -15,7 +15,7 @@ class InstanceofRuleGuardian
         $this->guardian = $guardian;
     }
 
-    public function validate(
+    public function check(
         $value,
         string $targetClassName,
         ?Throwable $exception = null
