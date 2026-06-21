@@ -4,7 +4,7 @@ namespace Aegisora\RuleGuardians\InstanceofRule\Exceptions;
 
 use Throwable;
 
-class NotInstanceOfException extends InstanceofRuleGuardianException
+class NotInstanceofException extends InstanceofRuleGuardianException
 {
     private ?string $ruleCode;
 
