@@ -40,6 +40,10 @@ class InstanceofRuleGuardianTest extends TestCase
                 'value' => new stdClass(),
                 'expectedClassName' => stdClass::class,
             ],
+            'object - custom class type' => [
+                'value' => new TestClass(),
+                'expectedClassName' => TestClass::class,
+            ],
         ];
     }
 }
