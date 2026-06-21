@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1782037868">
-  <project timestamp="1782037868">
+<coverage generated="1782038002">
+  <project timestamp="1782038002">
+    <file name="/home/runner/work/instanceof-rule-guardian/instanceof-rule-guardian/src/Exceptions/ExecutingRuleException.php">
+      <class name="Aegisora\RuleGuardians\InstanceofRule\Exceptions\ExecutingRuleException" namespace="global">
+        <metrics complexity="0" methods="0" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="0" coveredstatements="0" elements="0" coveredelements="0"/>
+      </class>
+      <metrics loc="8" ncloc="8" classes="0" methods="0" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="0" coveredstatements="0" elements="0" coveredelements="0"/>
+    </file>
     <file name="/home/runner/work/instanceof-rule-guardian/instanceof-rule-guardian/src/Exceptions/InstanceofRuleGuardianException.php">
       <class name="Aegisora\RuleGuardians\InstanceofRule\Exceptions\InstanceofRuleGuardianException" namespace="global">
         <metrics complexity="0" methods="0" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="0" coveredstatements="0" elements="0" coveredelements="0"/>
@@ -28,6 +34,6 @@
       <line num="29" type="stmt" count="0"/>
       <metrics loc="32" ncloc="27" classes="1" methods="2" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="2" coveredstatements="0" elements="4" coveredelements="0"/>
     </file>
-    <metrics files="3" loc="69" ncloc="64" classes="2" methods="4" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="5" coveredstatements="0" elements="9" coveredelements="0"/>
+    <metrics files="4" loc="77" ncloc="72" classes="2" methods="4" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="5" coveredstatements="0" elements="9" coveredelements="0"/>
   </project>
 </coverage>
