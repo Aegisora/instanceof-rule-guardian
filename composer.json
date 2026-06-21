@@ -28,12 +28,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Aegisora\\RuleGuardians\\Instanceof\\": "src/"
+            "Aegisora\\RuleGuardians\\InstanceofRule\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Aegisora\\RuleGuardians\\Instanceof\\Tests\\": "tests/"
+            "Aegisora\\RuleGuardians\\InstanceofRule\\Tests\\": "tests/"
         }
     },
     "config": {
