@@ -5,6 +5,7 @@ namespace Aegisora\RuleGuardians\InstanceofRule\Tests\Unit;
 use Aegisora\Guardian\Guardian;
 use Aegisora\RuleGuardians\InstanceofRule\InstanceofRuleGuardian;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
 class InstanceofRuleGuardianTest extends TestCase
 {
@@ -34,6 +35,11 @@ class InstanceofRuleGuardianTest extends TestCase
 
     public function getSuccessfullyCheckProvidedData(): array
     {
-        return [];
+        return [
+            'object - standard stdClass type' => [
+                'value' => new stdClass(),
+                'expectedClassName' => stdClass::class,
+            ],
+        ];
     }
 }
