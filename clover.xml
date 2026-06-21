@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1782038499">
-  <project timestamp="1782038499">
+<coverage generated="1782038982">
+  <project timestamp="1782038982">
     <file name="/home/runner/work/instanceof-rule-guardian/instanceof-rule-guardian/src/Exceptions/ExecutingCheckException.php">
       <class name="Aegisora\RuleGuardians\InstanceofRule\Exceptions\ExecutingCheckException" namespace="global">
         <metrics complexity="0" methods="0" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="0" coveredstatements="0" elements="0" coveredelements="0"/>
@@ -32,16 +32,16 @@
     </file>
     <file name="/home/runner/work/instanceof-rule-guardian/instanceof-rule-guardian/src/InstanceofRuleGuardian.php">
       <class name="Aegisora\RuleGuardians\InstanceofRule\InstanceofRuleGuardian" namespace="global">
-        <metrics complexity="5" methods="2" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="25" coveredstatements="0" elements="27" coveredelements="0"/>
+        <metrics complexity="5" methods="2" coveredmethods="1" conditionals="0" coveredconditionals="0" statements="25" coveredstatements="6" elements="27" coveredelements="7"/>
       </class>
-      <line num="18" type="method" name="__construct" visibility="public" complexity="1" crap="2" count="0"/>
-      <line num="21" type="stmt" count="0"/>
-      <line num="30" type="method" name="check" visibility="public" complexity="4" crap="20" count="0"/>
-      <line num="36" type="stmt" count="0"/>
-      <line num="37" type="stmt" count="0"/>
-      <line num="38" type="stmt" count="0"/>
-      <line num="39" type="stmt" count="0"/>
-      <line num="40" type="stmt" count="0"/>
+      <line num="18" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="2"/>
+      <line num="21" type="stmt" count="2"/>
+      <line num="30" type="method" name="check" visibility="public" complexity="4" crap="11.94" count="2"/>
+      <line num="36" type="stmt" count="2"/>
+      <line num="37" type="stmt" count="2"/>
+      <line num="38" type="stmt" count="2"/>
+      <line num="39" type="stmt" count="2"/>
+      <line num="40" type="stmt" count="2"/>
       <line num="41" type="stmt" count="0"/>
       <line num="42" type="stmt" count="0"/>
       <line num="43" type="stmt" count="0"/>
@@ -61,8 +61,8 @@
       <line num="57" type="stmt" count="0"/>
       <line num="58" type="stmt" count="0"/>
       <line num="59" type="stmt" count="0"/>
-      <metrics loc="63" ncloc="57" classes="1" methods="2" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="25" coveredstatements="0" elements="27" coveredelements="0"/>
+      <metrics loc="63" ncloc="57" classes="1" methods="2" coveredmethods="1" conditionals="0" coveredconditionals="0" statements="25" coveredstatements="6" elements="27" coveredelements="7"/>
     </file>
-    <metrics files="5" loc="116" ncloc="110" classes="2" methods="4" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="28" coveredstatements="0" elements="32" coveredelements="0"/>
+    <metrics files="5" loc="116" ncloc="110" classes="2" methods="4" coveredmethods="1" conditionals="0" coveredconditionals="0" statements="28" coveredstatements="6" elements="32" coveredelements="7"/>
   </project>
 </coverage>
