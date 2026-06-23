@@ -54,6 +54,52 @@ Instead of manually creating `InstanceofRule` and passing it to `Guardian`, you 
 
 ---
 
+## 🏗️ Basic Usage
+
+```php
+use Aegisora\Guardian\Guardian;
+use Aegisora\RuleGuardians\InstanceofRule\InstanceofRuleGuardian;
+use Aegisora\RuleGuardians\InstanceofRule\Exceptions\NotInstanceofException;
+
+class User {}
+
+$guardian = new Guardian();
+
+$instanceofRuleGuardian = new InstanceofRuleGuardian($guardian);
+
+try {
+    $instanceofRuleGuardian->check(new User(), User::class);
+    // value is instance of User
+} catch (NotInstanceofException $exception) {
+// value is not instance of User
+}
+```
+```php
+use Aegisora\RuleGuardians\InstanceofRule\InstanceofRuleGuardian;
+
+class Service
+{
+    private InstanceofRuleGuardian $instanceofRuleGuardian;
+    
+    public function __construct(
+        InstanceofRuleGuardian $instanceofRuleGuardian
+    ) {
+        $this->instanceofRuleGuardian = $instanceofRuleGuardian;
+    }
+    
+    public function execute(User $user): void
+    {
+        ...
+        
+        $this->instanceofRuleGuardian->check($user, User::class);
+        
+        ...
+    }
+}
+```
+
+---
+
 ## ⚖️ License
 
 This package is open-source and licensed under the MIT License. See the LICENSE for details.
