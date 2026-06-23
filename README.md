@@ -36,6 +36,24 @@ composer require aegisora/instanceof-rule-guardian
 
 ---
 
+## 🚀 Core Concept
+
+This package wraps the common validation flow:
+
+```php
+$guardian->check($value, InstanceofRule::create($targetClassName), new UserNotFoundException());
+```
+
+into a dedicated shortcut class:
+
+```php
+$instanceofRuleGuardian->check($value, User::class, new UserNotFoundException());
+```
+
+Instead of manually creating `InstanceofRule` and passing it to `Guardian`, you can use `InstanceofRuleGuardian` directly.
+
+---
+
 ## ⚖️ License
 
 This package is open-source and licensed under the MIT License. See the LICENSE for details.
