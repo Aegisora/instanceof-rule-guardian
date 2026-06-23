@@ -4,6 +4,7 @@ namespace Aegisora\RuleGuardians\InstanceofRule\Tests\Unit;
 
 use Aegisora\Guardian\Exceptions\GuardianExecutingRuleException;
 use Aegisora\Guardian\Guardian;
+use Aegisora\RuleGuardians\InstanceofRule\Exceptions\ExecutingCheckException;
 use Aegisora\RuleGuardians\InstanceofRule\Exceptions\ExecutingRuleException;
 use Aegisora\RuleGuardians\InstanceofRule\Exceptions\NotInstanceofException;
 use Aegisora\RuleGuardians\InstanceofRule\InstanceofRuleGuardian;
@@ -223,6 +224,17 @@ class InstanceofRuleGuardianTest extends TestCase
 
         $guardian = new InstanceofRuleGuardian(
             $this->getGuardianThrowsExceptionOnCheck(GuardianExecutingRuleException::class)
+        );
+
+        $guardian->check('','');
+    }
+
+    public function testFailedCheckCauseGuardianThrowsNotExpectedException(): void
+    {
+        $this->expectException(ExecutingCheckException::class);
+
+        $guardian = new InstanceofRuleGuardian(
+            $this->getGuardianThrowsExceptionOnCheck(Throwable::class)
         );
 
         $guardian->check('','');
