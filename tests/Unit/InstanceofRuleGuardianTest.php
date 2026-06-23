@@ -228,7 +228,12 @@ class InstanceofRuleGuardianTest extends TestCase
     ): void {
         $this->expectException(NotInstanceofException::class);
 
-        $this->guardian->check($value, $expectedClassName);
+        try {
+            $this->guardian->check($value, $expectedClassName);
+        } catch (NotInstanceofException $exception) {
+            self::assertSame('instanceof_rule', $exception->getRuleCode());
+            throw $exception;
+        }
     }
 
     public function getFailedCheckWithDefaultCustomExceptionProvidedData(): array
