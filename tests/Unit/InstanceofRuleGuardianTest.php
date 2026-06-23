@@ -115,6 +115,102 @@ class InstanceofRuleGuardianTest extends TestCase
                 'customRuleValidationException' => new CustomRuleException(),
                 'expectedExceptionClassName' => CustomRuleException::class,
             ],
+            'actual class name - real class name, needle - zero, custom rule validation exception - null' => [
+                'value' => 0,
+                'expectedClassName' => TestClass::class,
+                'customRuleValidationException' => null,
+                'expectedExceptionClassName' => NotInstanceofException::class,
+            ],
+            'actual class name - real class name, needle - zero, custom rule validation exception - not null' => [
+                'value' => 0,
+                'expectedClassName' => TestClass::class,
+                'customRuleValidationException' => new CustomRuleException(),
+                'expectedExceptionClassName' => CustomRuleException::class,
+            ],
+            'actual class name - real class name, needle - integer, custom rule validation exception - null' => [
+                'value' => 1,
+                'expectedClassName' => TestClass::class,
+                'customRuleValidationException' => null,
+                'expectedExceptionClassName' => NotInstanceofException::class,
+            ],
+            'actual class name - real class name, needle - integer, custom rule validation exception - not null' => [
+                'value' => 1,
+                'expectedClassName' => TestClass::class,
+                'customRuleValidationException' => new CustomRuleException(),
+                'expectedExceptionClassName' => CustomRuleException::class,
+            ],
+            'actual class name - real class name, needle - float, custom rule validation exception - null' => [
+                'value' => 1.1,
+                'expectedClassName' => TestClass::class,
+                'customRuleValidationException' => null,
+                'expectedExceptionClassName' => NotInstanceofException::class,
+            ],
+            'actual class name - real class name, needle - float, custom rule validation exception - not null' => [
+                'value' => 1.1,
+                'expectedClassName' => TestClass::class,
+                'customRuleValidationException' => new CustomRuleException(),
+                'expectedExceptionClassName' => CustomRuleException::class,
+            ],
+            'actual class name - real class name, needle - boolean, custom rule validation exception - null' => [
+                'value' => true,
+                'expectedClassName' => TestClass::class,
+                'customRuleValidationException' => null,
+                'expectedExceptionClassName' => NotInstanceofException::class,
+            ],
+            'actual class name - real class name, needle - boolean, custom rule validation exception - not null' => [
+                'value' => true,
+                'expectedClassName' => TestClass::class,
+                'customRuleValidationException' => new CustomRuleException(),
+                'expectedExceptionClassName' => CustomRuleException::class,
+            ],
+            'actual class name - real class name, needle - empty array, custom rule validation exception - null' => [
+                'value' => [],
+                'expectedClassName' => TestClass::class,
+                'customRuleValidationException' => null,
+                'expectedExceptionClassName' => NotInstanceofException::class,
+            ],
+            'actual class name - real class name, needle - empty array, custom rule validation exception - not null' => [
+                'value' => [],
+                'expectedClassName' => TestClass::class,
+                'customRuleValidationException' => new CustomRuleException(),
+                'expectedExceptionClassName' => CustomRuleException::class,
+            ],
+            'actual class name - real class name, needle - not empty array, custom rule validation exception - null' => [
+                'value' => [123, 321, 0,],
+                'expectedClassName' => TestClass::class,
+                'customRuleValidationException' => null,
+                'expectedExceptionClassName' => NotInstanceofException::class,
+            ],
+            'actual class name - real class name, needle - not empty array, custom rule validation exception - not null' => [
+                'value' => [123, 321, 0,],
+                'expectedClassName' => TestClass::class,
+                'customRuleValidationException' => new CustomRuleException(),
+                'expectedExceptionClassName' => CustomRuleException::class,
+            ],
+            'actual class name - empty string, needle - object, custom rule validation exception - null' => [
+                'value' => new stdClass(),
+                'expectedClassName' => '',
+                'customRuleValidationException' => null,
+                'expectedExceptionClassName' => NotInstanceofException::class,
+            ],
+            'actual class name - empty string, needle - object, custom rule validation exception - not null' => [
+                'value' => new stdClass(),
+                'expectedClassName' => '',
+                'customRuleValidationException' => new CustomRuleException(),
+                'expectedExceptionClassName' => CustomRuleException::class,
+            ],
+            'actual class name - not empty string, needle - object, custom rule validation exception - null' => [
+                'value' => new stdClass(),
+                'expectedClassName' => 'foo',
+                'customRuleValidationException' => null,
+                'expectedExceptionClassName' => NotInstanceofException::class,
+            ],
+            'actual class name - not empty string, needle - object, custom rule validation exception - not null' => [
+                'value' => new stdClass(),
+                'expectedClassName' => 'foo',
+                'customRuleValidationException' => new CustomRuleException(),
+                'expectedExceptionClassName' => CustomRuleException::class,
+            ],
         ];
     }
 }
