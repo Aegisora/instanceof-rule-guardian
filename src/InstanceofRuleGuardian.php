@@ -51,7 +51,11 @@ class InstanceofRuleGuardian
                 $exception->getCode(),
                 $exception
             );
-        } catch (Throwable $exception) {
+        } catch (Throwable $throwable) {
+            if ($throwable instanceof $exception) {
+                throw $exception;
+            }
+
             throw new ExecutingCheckException(
                 $exception->getMessage(),
                 $exception->getCode(),
