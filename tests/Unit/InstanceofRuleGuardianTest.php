@@ -46,4 +46,23 @@ class InstanceofRuleGuardianTest extends TestCase
             ],
         ];
     }
+
+    /**
+     * @dataProvider getFailedCheckProvidedData
+     * @param mixed $value
+     */
+    public function testFailedCheck(
+        $value,
+        string $expectedClassName,
+        string $expectedExceptionClassName
+    ): void {
+        $this->expectException($expectedExceptionClassName);
+
+        $this->guardian->check($value, $expectedClassName);
+    }
+
+    public function getFailedCheckProvidedData(): array
+    {
+        return [];
+    }
 }
