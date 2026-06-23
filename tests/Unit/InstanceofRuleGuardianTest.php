@@ -79,6 +79,12 @@ class InstanceofRuleGuardianTest extends TestCase
                 'customRuleValidationException' => new CustomRuleException(),
                 'expectedExceptionClassName' => CustomRuleException::class,
             ],
+            'actual class name - real class name, needle - null, custom rule validation exception - null' => [
+                'value' => null,
+                'expectedClassName' => TestClass::class,
+                'customRuleValidationException' => null,
+                'expectedExceptionClassName' => NotInstanceofException::class,
+            ],
         ];
     }
 }
