@@ -226,7 +226,7 @@ class InstanceofRuleGuardianTest extends TestCase
             $this->getGuardianThrowsExceptionOnCheck(GuardianExecutingRuleException::class)
         );
 
-        $guardian->check('','');
+        $guardian->check('', '');
     }
 
     public function testFailedCheckCauseGuardianThrowsNotExpectedException(): void
@@ -237,7 +237,7 @@ class InstanceofRuleGuardianTest extends TestCase
             $this->getGuardianThrowsExceptionOnCheck(Throwable::class)
         );
 
-        $guardian->check('','');
+        $guardian->check('', '');
     }
 
     /**
