@@ -1,8 +1,17 @@
-# Simple component template
+# Aegisora Instanceof Rule Guardian
 
 ![Code Coverage Badge](./badge.svg)
 [![Software License](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE)
 ![PHPStan Badge](https://img.shields.io/badge/PHPStan-level%209-brightgreen.svg?style=flat)
+
+Instanceof Rule Guardian provides a simple shortcut for object type validation using `aegisora/guardian` and `aegisora/instanceof-rule`.
+
+It is designed for cases where you want to quickly check whether a value is an instance of a given class without manually creating validation pipelines.
+
+This package is built on top of:
+
+`aegisora/guardian` (https://github.com/Aegisora/guardian)
+`aegisora/instanceof-rule` (https://github.com/Aegisora/instanceof-rule)
 
 ---
 
