@@ -218,6 +218,73 @@ class InstanceofRuleGuardianTest extends TestCase
         ];
     }
 
+    /**
+     * @dataProvider getFailedCheckWithDefaultCustomExceptionProvidedData
+     * @param mixed $value
+     */
+    public function testFailedCheckWithDefaultCustomException(
+        $value,
+        string $expectedClassName
+    ): void {
+        $this->expectException(NotInstanceofException::class);
+
+        $this->guardian->check($value, $expectedClassName);
+    }
+
+    public function getFailedCheckWithDefaultCustomExceptionProvidedData(): array
+    {
+        return [
+            'actual class name - real class name, needle - object, not instance of' => [
+                'value' => new stdClass(),
+                'expectedClassName' => TestClass::class,
+            ],
+            'actual class name - real class name, needle - null' => [
+                'value' => null,
+                'expectedClassName' => TestClass::class,
+            ],
+            'actual class name - real class name, needle - empty string' => [
+                'value' => '',
+                'expectedClassName' => TestClass::class,
+            ],
+            'actual class name - real class name, needle - not empty string' => [
+                'value' => 'foo',
+                'expectedClassName' => TestClass::class,
+            ],
+            'actual class name - real class name, needle - zero' => [
+                'value' => 0,
+                'expectedClassName' => TestClass::class,
+            ],
+            'actual class name - real class name, needle - integer' => [
+                'value' => 1,
+                'expectedClassName' => TestClass::class,
+            ],
+            'actual class name - real class name, needle - float' => [
+                'value' => 1.1,
+                'expectedClassName' => TestClass::class,
+            ],
+            'actual class name - real class name, needle - boolean' => [
+                'value' => true,
+                'expectedClassName' => TestClass::class,
+            ],
+            'actual class name - real class name, needle - empty array' => [
+                'value' => [],
+                'expectedClassName' => TestClass::class,
+            ],
+            'actual class name - real class name, needle - not empty array' => [
+                'value' => [123, 321, 0,],
+                'expectedClassName' => TestClass::class,
+            ],
+            'actual class name - empty string, needle - object' => [
+                'value' => new stdClass(),
+                'expectedClassName' => '',
+            ],
+            'actual class name - not empty string, needle - object' => [
+                'value' => new stdClass(),
+                'expectedClassName' => 'foo',
+            ],
+        ];
+    }
+
     public function testFailedCheckCauseGuardianThrowsGuardianExecutingRuleException(): void
     {
         $this->expectException(ExecutingRuleException::class);
