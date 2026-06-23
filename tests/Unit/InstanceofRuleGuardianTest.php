@@ -3,9 +3,11 @@
 namespace Aegisora\RuleGuardians\InstanceofRule\Tests\Unit;
 
 use Aegisora\Guardian\Guardian;
+use Aegisora\RuleGuardians\InstanceofRule\Exceptions\NotInstanceofException;
 use Aegisora\RuleGuardians\InstanceofRule\InstanceofRuleGuardian;
 use PHPUnit\Framework\TestCase;
 use stdClass;
+use Throwable;
 
 class InstanceofRuleGuardianTest extends TestCase
 {
@@ -54,15 +56,23 @@ class InstanceofRuleGuardianTest extends TestCase
     public function testFailedCheck(
         $value,
         string $expectedClassName,
+        ?Throwable $customRuleValidationException,
         string $expectedExceptionClassName
     ): void {
         $this->expectException($expectedExceptionClassName);
 
-        $this->guardian->check($value, $expectedClassName);
+        $this->guardian->check($value, $expectedClassName, $customRuleValidationException);
     }
 
     public function getFailedCheckProvidedData(): array
     {
-        return [];
+        return [
+            'actual class name - real class name, needle - object, not instance of, custom rule validation exception - null' => [
+                'value' => new stdClass(),
+                'expectedClassName' => TestClass::class,
+                'customRuleValidationException' => null,
+                'expectedExceptionClassName' => NotInstanceofException::class,
+            ],
+        ];
     }
 }
