@@ -2,9 +2,12 @@
 
 namespace Aegisora\RuleGuardians\InstanceofRule\Tests\Unit;
 
+use Aegisora\Guardian\Exceptions\GuardianExecutingRuleException;
 use Aegisora\Guardian\Guardian;
+use Aegisora\RuleGuardians\InstanceofRule\Exceptions\ExecutingRuleException;
 use Aegisora\RuleGuardians\InstanceofRule\Exceptions\NotInstanceofException;
 use Aegisora\RuleGuardians\InstanceofRule\InstanceofRuleGuardian;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 use Throwable;
@@ -212,5 +215,42 @@ class InstanceofRuleGuardianTest extends TestCase
                 'expectedExceptionClassName' => CustomRuleException::class,
             ],
         ];
+    }
+
+    public function testFailedCheckCauseGuardianThrowsGuardianExecutingRuleException(): void
+    {
+        $this->expectException(ExecutingRuleException::class);
+
+        $guardian = new InstanceofRuleGuardian(
+            $this->getGuardianThrowsExceptionOnCheck(GuardianExecutingRuleException::class)
+        );
+
+        $guardian->check('','');
+    }
+
+    /**
+     * @return Guardian|MockObject
+     */
+    private function getGuardianThrowsExceptionOnCheck(string $expectedExceptionClass): Guardian
+    {
+        $guardian = $this->getGuardianMock();
+
+        $guardian
+            ->expects(self::once())
+            ->method('check')
+            ->willThrowException($this->createMock($expectedExceptionClass));
+
+        return $guardian;
+    }
+
+    /**
+     * @return Guardian|MockObject
+     */
+    private function getGuardianMock(): Guardian
+    {
+        /** @var Guardian|MockObject $mock */
+        $mock = $this->createMock(Guardian::class);
+
+        return $mock;
     }
 }
