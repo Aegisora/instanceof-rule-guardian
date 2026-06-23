@@ -52,14 +52,14 @@ class InstanceofRuleGuardian
                 $exception
             );
         } catch (Throwable $throwable) {
-            if ($throwable instanceof $exception) {
+            if ($exception instanceof Throwable && $throwable instanceof $exception) {
                 throw $exception;
             }
 
             throw new ExecutingCheckException(
-                $exception->getMessage(),
-                $exception->getCode(),
-                $exception
+                $throwable->getMessage(),
+                $throwable->getCode(),
+                $throwable
             );
         }
     }
