@@ -28,6 +28,14 @@ This package is built on top of:
 
 ---
 
+## 📦 Installation
+
+```shell
+composer require aegisora/instanceof-rule-guardian
+```
+
+---
+
 ## ⚖️ License
 
 This package is open-source and licensed under the MIT License. See the LICENSE for details.
