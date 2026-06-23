@@ -15,6 +15,19 @@ This package is built on top of:
 
 ---
 
+## ✨ Features
+- 🔹 Simple shortcut API for `InstanceofRule`
+- 🔹 Validates whether a value is an instance of a given class 
+- 🔹 Uses `aegisora/guardian` internally 
+- 🔹 Uses `aegisora/instanceof-rule` internally 
+- 🔹 Supports custom validation exceptions 
+- 🔹 Provides package-specific exception types 
+- 🔹 Keeps rule execution errors separated from validation errors 
+- 🔹 Fully compatible with the Aegisora ecosystem 
+- 🔹 Ready to use out of the box
+
+---
+
 ## ⚖️ License
 
 This package is open-source and licensed under the MIT License. See the LICENSE for details.
