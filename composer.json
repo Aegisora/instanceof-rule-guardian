@@ -1,12 +1,22 @@
 {
-    "name": "aegisora/<REPOSITORY_NAME>",
-    "description": "<REPOSITORY_DESCRIPTION>",
+    "name": "aegisora/instanceof-rule-guardian",
+    "description": "A simple shortcut for object type validation, built on top of aegisora/guardian and aegisora/instanceof-rule.",
     "type": "library",
-    "keywords": ["php", "aegisora", "aegisora-ecosystem"],
-    "homepage": "https://github.com/Aegisora/<REPOSITORY_NAME>",
+    "keywords": [
+        "php",
+        "aegisora",
+        "aegisora-ecosystem",
+        "validation",
+        "guardian",
+        "instanceof",
+        "type-check",
+        "rule",
+        "rule-guardian"
+    ],
+    "homepage": "https://github.com/Aegisora/instanceof-rule-guardian",
     "support": {
-        "issues": "https://github.com/Aegisora/<REPOSITORY_NAME>/issues",
-        "source": "https://github.com/Aegisora/<REPOSITORY_NAME>"
+        "issues": "https://github.com/Aegisora/instanceof-rule-guardian/issues",
+        "source": "https://github.com/Aegisora/instanceof-rule-guardian"
     },
     "authors": [
         {
@@ -17,7 +27,9 @@
     ],
     "license": "MIT",
     "require": {
-        "php": ">=7.4"
+        "php": ">=7.4",
+        "aegisora/guardian": "^1.0",
+        "aegisora/instanceof-rule": "^1.0"
     },
     "require-dev": {
         "phpunit/phpunit": "^9.6",
@@ -26,12 +38,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Aegisora\\<PACKAGE>\\": "src/"
+            "Aegisora\\RuleGuardians\\InstanceofRule\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Aegisora\\<PACKAGE>\\Tests\\": "tests/"
+            "Aegisora\\RuleGuardians\\InstanceofRule\\Tests\\": "tests/"
         }
     },
     "config": {
