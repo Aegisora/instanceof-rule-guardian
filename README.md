@@ -1,5 +1,7 @@
 # Aegisora Instanceof Rule Guardian
 
+[![Latest Version](https://img.shields.io/packagist/v/aegisora/instanceof-rule-guardian.svg?style=flat-square)](https://packagist.org/packages/aegisora/instanceof-rule-guardian)
+[![Total Downloads](https://img.shields.io/packagist/dt/aegisora/instanceof-rule-guardian.svg?style=flat-square)](https://packagist.org/packages/aegisora/instanceof-rule-guardian)
 ![Code Coverage Badge](./badge.svg)
 [![Software License](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE)
 ![PHPStan Badge](https://img.shields.io/badge/PHPStan-level%209-brightgreen.svg?style=flat)
@@ -10,20 +12,20 @@ It is designed for cases where you want to quickly check whether a value is an i
 
 This package is built on top of:
 
-`aegisora/guardian` (https://github.com/Aegisora/guardian)
-`aegisora/instanceof-rule` (https://github.com/Aegisora/instanceof-rule)
+- [aegisora/guardian](https://github.com/Aegisora/guardian)
+- [aegisora/instanceof-rule](https://github.com/Aegisora/instanceof-rule)
 
 ---
 
 ## ✨ Features
 - 🔹 Simple shortcut API for `InstanceofRule`
-- 🔹 Validates whether a value is an instance of a given class 
-- 🔹 Uses `aegisora/guardian` internally 
-- 🔹 Uses `aegisora/instanceof-rule` internally 
-- 🔹 Supports custom validation exceptions 
-- 🔹 Provides package-specific exception types 
-- 🔹 Keeps rule execution errors separated from validation errors 
-- 🔹 Fully compatible with the Aegisora ecosystem 
+- 🔹 Validates whether a value is an instance of a given class
+- 🔹 Uses `aegisora/guardian` internally
+- 🔹 Uses `aegisora/instanceof-rule` internally
+- 🔹 Supports custom validation exceptions
+- 🔹 Provides package-specific exception types
+- 🔹 Keeps rule execution errors separated from validation errors
+- 🔹 Fully compatible with the Aegisora ecosystem
 - 🔹 Ready to use out of the box
 
 ---
@@ -41,13 +43,13 @@ composer require aegisora/instanceof-rule-guardian
 This package wraps the common validation flow:
 
 ```php
-$guardian->check($value, InstanceofRule::create($targetClassName), new UserNotFoundException());
+$guardian->check($value, InstanceofRule::create(User::class), new InvalidUserObjectException());
 ```
 
 into a dedicated shortcut class:
 
 ```php
-$instanceofRuleGuardian->check($value, User::class, new UserNotFoundException());
+$instanceofRuleGuardian->check($value, User::class, new InvalidUserObjectException());
 ```
 
 Instead of manually creating `InstanceofRule` and passing it to `Guardian`, you can use `InstanceofRuleGuardian` directly.
@@ -71,30 +73,7 @@ try {
     $instanceofRuleGuardian->check(new User(), User::class);
     // value is instance of User
 } catch (NotInstanceofException $exception) {
-// value is not instance of User
-}
-```
-```php
-use Aegisora\RuleGuardians\InstanceofRule\InstanceofRuleGuardian;
-
-class Service
-{
-    private InstanceofRuleGuardian $instanceofRuleGuardian;
-    
-    public function __construct(
-        InstanceofRuleGuardian $instanceofRuleGuardian
-    ) {
-        $this->instanceofRuleGuardian = $instanceofRuleGuardian;
-    }
-    
-    public function execute(User $user): void
-    {
-        ...
-        
-        $this->instanceofRuleGuardian->check($user, User::class);
-        
-        ...
-    }
+    // value is not instance of User
 }
 ```
 
@@ -115,7 +94,7 @@ $guardian = new Guardian();
 
 $instanceofRuleGuardian = new InstanceofRuleGuardian($guardian);
 
-$instanceofRuleGuardian->check(new stdClass(), User::class, new InvalidUserObjectException());
+$instanceofRuleGuardian->check(new \stdClass(), User::class, new InvalidUserObjectException());
 ```
 
 If the value is not an instance of `User`, the provided exception will be thrown.
@@ -160,6 +139,20 @@ final class UserService
 
 This package provides dedicated exceptions for predictable error handling.
 
+All exceptions extend the abstract base class
+`Aegisora\RuleGuardians\InstanceofRule\Exceptions\InstanceofRuleGuardianException`,
+so you can catch every error raised by this package with a single `catch`:
+
+```php
+use Aegisora\RuleGuardians\InstanceofRule\Exceptions\InstanceofRuleGuardianException;
+
+try {
+    $instanceofRuleGuardian->check($value, User::class);
+} catch (InstanceofRuleGuardianException $exception) {
+    // handles NotInstanceofException, ExecutingRuleException and ExecutingCheckException
+}
+```
+
 ### `NotInstanceofException`
 
 Thrown when validation fails and no custom exception is provided.
@@ -168,7 +161,7 @@ Thrown when validation fails and no custom exception is provided.
 use Aegisora\RuleGuardians\InstanceofRule\Exceptions\NotInstanceofException;
 
 try {
-    $instanceofRuleGuardian->check(new stdClass(), User::class);
+    $instanceofRuleGuardian->check(new \stdClass(), User::class);
 } catch (NotInstanceofException $exception) {
     echo $exception->getRuleCode();
 }
@@ -195,13 +188,25 @@ Thrown when an unexpected error occurs during the shortcut check process.
 ### `InstanceofRuleGuardian::check()`
 
 ```php
-$instanceofRuleGuardian->check($value, $targetClassName, $exception);
+/**
+ * @param mixed $value
+ */
+public function check(
+    $value,
+    string $targetClassName,
+    ?\Throwable $exception = null
+): void
 ```
 
 Parameters:
-- `$value` — value to validate
-- `$targetClassName` — fully qualified class name
-- `$exception` — optional custom exception for validation failure
+- `$value` *(mixed)* — value to validate
+- `$targetClassName` *(string)* — fully qualified class name to check against
+- `$exception` *(?\Throwable, default `null`)* — optional custom exception thrown on validation failure
+
+Returns `void`. The method communicates results through exceptions only — it returns nothing on success and throws on failure:
+- `NotInstanceofException` — validation failed and no custom exception was provided
+- `ExecutingRuleException` — the underlying rule failed to execute
+- `ExecutingCheckException` — an unexpected error occurred during the check
 
 Example:
 
@@ -239,9 +244,9 @@ Value → InstanceofRuleGuardian → Guardian → InstanceofRule → Result → 
 
 ## 🔗 Related Packages
 
-- `aegisora/guardian` — validation execution orchestrator
-- `aegisora/instanceof-rule` — rule-based object type validation
-- `aegisora/rule-contract` — base rule contract and validation result architecture
+- [aegisora/guardian](https://github.com/Aegisora/guardian) — validation execution orchestrator
+- [aegisora/instanceof-rule](https://github.com/Aegisora/instanceof-rule) — rule-based object type validation
+- [aegisora/rule-contract](https://github.com/Aegisora/rule-contract) — base rule contract and validation result architecture
 
 ---
 
