@@ -124,6 +124,38 @@ This is useful when validation errors should have domain-specific meaning.
 
 ---
 
+## 🧪 Example in Application Service
+
+```php
+use Aegisora\RuleGuardians\InstanceofRule\InstanceofRuleGuardian;
+use App\Exceptions\InvalidUserObjectException;
+
+class User {}
+
+final class UserService
+{
+    private InstanceofRuleGuardian $instanceofRuleGuardian;
+
+    public function __construct(
+        InstanceofRuleGuardian $instanceofRuleGuardian
+    ) {
+        $this->instanceofRuleGuardian = $instanceofRuleGuardian;
+    }
+
+    /**
+     * @param mixed $value
+     */
+    public function process($value): void
+    {
+        $this->instanceofRuleGuardian->check($value, User::class, new InvalidUserObjectException());
+
+        // business logic for valid User object
+    }
+}
+```
+
+---
+
 ## ⚖️ License
 
 This package is open-source and licensed under the MIT License. See the LICENSE for details.
