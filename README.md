@@ -100,6 +100,30 @@ class Service
 
 ---
 
+## 🧩 Usage with Custom Exception
+
+You may provide your own exception for validation failure.
+
+```php
+use Aegisora\Guardian\Guardian;
+use Aegisora\RuleGuardians\InstanceofRule\InstanceofRuleGuardian;
+use App\Exceptions\InvalidUserObjectException;
+
+class User {}
+
+$guardian = new Guardian();
+
+$instanceofRuleGuardian = new InstanceofRuleGuardian($guardian);
+
+$instanceofRuleGuardian->check(new stdClass(), User::class, new InvalidUserObjectException());
+```
+
+If the value is not an instance of `User`, the provided exception will be thrown.
+
+This is useful when validation errors should have domain-specific meaning.
+
+---
+
 ## ⚖️ License
 
 This package is open-source and licensed under the MIT License. See the LICENSE for details.
