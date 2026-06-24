@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1782316281">
-  <project timestamp="1782316281">
+<coverage generated="1782316486">
+  <project timestamp="1782316486">
     <file name="/home/runner/work/instanceof-rule-guardian/instanceof-rule-guardian/src/Exceptions/ExecutingCheckException.php">
       <class name="Aegisora\RuleGuardians\InstanceofRule\Exceptions\ExecutingCheckException" namespace="global">
         <metrics complexity="0" methods="0" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="0" coveredstatements="0" elements="0" coveredelements="0"/>
