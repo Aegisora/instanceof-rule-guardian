@@ -2,7 +2,17 @@
     "name": "aegisora/instanceof-rule-guardian",
     "description": "A simple shortcut for object type validation, built on top of aegisora/guardian and aegisora/instanceof-rule.",
     "type": "library",
-    "keywords": ["php", "aegisora", "aegisora-ecosystem"],
+    "keywords": [
+        "php",
+        "aegisora",
+        "aegisora-ecosystem",
+        "validation",
+        "guardian",
+        "instanceof",
+        "type-check",
+        "rule",
+        "rule-guardian"
+    ],
     "homepage": "https://github.com/Aegisora/instanceof-rule-guardian",
     "support": {
         "issues": "https://github.com/Aegisora/instanceof-rule-guardian/issues",
