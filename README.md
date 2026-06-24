@@ -217,6 +217,26 @@ $instanceofRuleGuardian->check($value, User::class, new InvalidUserObjectExcepti
 
 ---
 
+## 🏛️ Architecture
+
+This package is a small shortcut layer over the Aegisora validation pipeline.
+
+Flow:
+1. `InstanceofRuleGuardian::check()` is called
+2. `InstanceofRule::create($targetClassName)` is created
+3. `Guardian` executes the rule
+4. If validation succeeds, execution continues normally
+5. If validation fails, custom exception or `NotInstanceofException` is thrown
+6. If rule execution fails, `ExecutingRuleException` is thrown
+
+Internal flow:
+
+```text
+Value → InstanceofRuleGuardian → Guardian → InstanceofRule → Result → Exception
+```
+
+---
+
 ## ⚖️ License
 
 This package is open-source and licensed under the MIT License. See the LICENSE for details.
