@@ -237,6 +237,14 @@ Value → InstanceofRuleGuardian → Guardian → InstanceofRule → Result → 
 
 ---
 
+## 🔗 Related Packages
+
+- `aegisora/guardian` — validation execution orchestrator
+- `aegisora/instanceof-rule` — rule-based object type validation
+- `aegisora/rule-contract` — base rule contract and validation result architecture
+
+---
+
 ## ⚖️ License
 
 This package is open-source and licensed under the MIT License. See the LICENSE for details.
