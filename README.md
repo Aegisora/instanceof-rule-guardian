@@ -156,6 +156,40 @@ final class UserService
 
 ---
 
+## 🚨 Exceptions
+
+This package provides dedicated exceptions for predictable error handling.
+
+### `NotInstanceofException`
+
+Thrown when validation fails and no custom exception is provided.
+
+```php
+use Aegisora\RuleGuardians\InstanceofRule\Exceptions\NotInstanceofException;
+
+try {
+    $instanceofRuleGuardian->check(new stdClass(), User::class);
+} catch (NotInstanceofException $exception) {
+    echo $exception->getRuleCode();
+}
+```
+
+### `ExecutingRuleException`
+
+Thrown when the underlying rule execution fails.
+
+Internally, `Guardian` converts rule execution failures into `GuardianExecutingRuleException`. This package wraps it into:
+
+`Aegisora\RuleGuardians\InstanceofRule\Exceptions\ExecutingRuleException`
+
+### `ExecutingCheckException`
+
+Thrown when an unexpected error occurs during the shortcut check process.
+
+`Aegisora\RuleGuardians\InstanceofRule\Exceptions\ExecutingCheckException`
+
+---
+
 ## ⚖️ License
 
 This package is open-source and licensed under the MIT License. See the LICENSE for details.
