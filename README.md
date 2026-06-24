@@ -190,6 +190,33 @@ Thrown when an unexpected error occurs during the shortcut check process.
 
 ---
 
+## 🧩 API
+
+### `InstanceofRuleGuardian::check()`
+
+```php
+$instanceofRuleGuardian->check($value, $targetClassName, $exception);
+```
+
+Parameters:
+- `$value` — value to validate
+- `$targetClassName` — fully qualified class name
+- `$exception` — optional custom exception for validation failure
+
+Example:
+
+```php
+$instanceofRuleGuardian->check($value, User::class);
+```
+
+With custom exception:
+
+```php
+$instanceofRuleGuardian->check($value, User::class, new InvalidUserObjectException());
+```
+
+---
+
 ## ⚖️ License
 
 This package is open-source and licensed under the MIT License. See the LICENSE for details.
