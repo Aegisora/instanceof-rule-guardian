@@ -3,10 +3,8 @@
 namespace Aegisora\RuleGuardians\InstanceofRule\Tests\Unit;
 
 use Aegisora\Guardian\Exceptions\GuardianExecutingRuleException;
+use Aegisora\Guardian\Exceptions\GuardianValidationException;
 use Aegisora\Guardian\Guardian;
-use Aegisora\RuleGuardians\InstanceofRule\Exceptions\ExecutingCheckException;
-use Aegisora\RuleGuardians\InstanceofRule\Exceptions\ExecutingRuleException;
-use Aegisora\RuleGuardians\InstanceofRule\Exceptions\NotInstanceofException;
 use Aegisora\RuleGuardians\InstanceofRule\InstanceofRuleGuardian;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -75,7 +73,7 @@ class InstanceofRuleGuardianTest extends TestCase
                 'value' => new stdClass(),
                 'expectedClassName' => TestClass::class,
                 'customRuleValidationException' => null,
-                'expectedExceptionClassName' => NotInstanceofException::class,
+                'expectedExceptionClassName' => GuardianValidationException::class,
             ],
             'actual class name - real class name, needle - object, not instance of, custom rule validation exception - not null' => [
                 'value' => new stdClass(),
@@ -87,7 +85,7 @@ class InstanceofRuleGuardianTest extends TestCase
                 'value' => null,
                 'expectedClassName' => TestClass::class,
                 'customRuleValidationException' => null,
-                'expectedExceptionClassName' => NotInstanceofException::class,
+                'expectedExceptionClassName' => GuardianValidationException::class,
             ],
             'actual class name - real class name, needle - null, custom rule validation exception - not null' => [
                 'value' => null,
@@ -99,7 +97,7 @@ class InstanceofRuleGuardianTest extends TestCase
                 'value' => '',
                 'expectedClassName' => TestClass::class,
                 'customRuleValidationException' => null,
-                'expectedExceptionClassName' => NotInstanceofException::class,
+                'expectedExceptionClassName' => GuardianValidationException::class,
             ],
             'actual class name - real class name, needle - empty string, custom rule validation exception - not null' => [
                 'value' => '',
@@ -111,7 +109,7 @@ class InstanceofRuleGuardianTest extends TestCase
                 'value' => 'foo',
                 'expectedClassName' => TestClass::class,
                 'customRuleValidationException' => null,
-                'expectedExceptionClassName' => NotInstanceofException::class,
+                'expectedExceptionClassName' => GuardianValidationException::class,
             ],
             'actual class name - real class name, needle - not empty string, custom rule validation exception - not null' => [
                 'value' => 'foo',
@@ -123,7 +121,7 @@ class InstanceofRuleGuardianTest extends TestCase
                 'value' => 0,
                 'expectedClassName' => TestClass::class,
                 'customRuleValidationException' => null,
-                'expectedExceptionClassName' => NotInstanceofException::class,
+                'expectedExceptionClassName' => GuardianValidationException::class,
             ],
             'actual class name - real class name, needle - zero, custom rule validation exception - not null' => [
                 'value' => 0,
@@ -135,7 +133,7 @@ class InstanceofRuleGuardianTest extends TestCase
                 'value' => 1,
                 'expectedClassName' => TestClass::class,
                 'customRuleValidationException' => null,
-                'expectedExceptionClassName' => NotInstanceofException::class,
+                'expectedExceptionClassName' => GuardianValidationException::class,
             ],
             'actual class name - real class name, needle - integer, custom rule validation exception - not null' => [
                 'value' => 1,
@@ -147,7 +145,7 @@ class InstanceofRuleGuardianTest extends TestCase
                 'value' => 1.1,
                 'expectedClassName' => TestClass::class,
                 'customRuleValidationException' => null,
-                'expectedExceptionClassName' => NotInstanceofException::class,
+                'expectedExceptionClassName' => GuardianValidationException::class,
             ],
             'actual class name - real class name, needle - float, custom rule validation exception - not null' => [
                 'value' => 1.1,
@@ -159,7 +157,7 @@ class InstanceofRuleGuardianTest extends TestCase
                 'value' => true,
                 'expectedClassName' => TestClass::class,
                 'customRuleValidationException' => null,
-                'expectedExceptionClassName' => NotInstanceofException::class,
+                'expectedExceptionClassName' => GuardianValidationException::class,
             ],
             'actual class name - real class name, needle - boolean, custom rule validation exception - not null' => [
                 'value' => true,
@@ -171,7 +169,7 @@ class InstanceofRuleGuardianTest extends TestCase
                 'value' => [],
                 'expectedClassName' => TestClass::class,
                 'customRuleValidationException' => null,
-                'expectedExceptionClassName' => NotInstanceofException::class,
+                'expectedExceptionClassName' => GuardianValidationException::class,
             ],
             'actual class name - real class name, needle - empty array, custom rule validation exception - not null' => [
                 'value' => [],
@@ -183,7 +181,7 @@ class InstanceofRuleGuardianTest extends TestCase
                 'value' => [123, 321, 0,],
                 'expectedClassName' => TestClass::class,
                 'customRuleValidationException' => null,
-                'expectedExceptionClassName' => NotInstanceofException::class,
+                'expectedExceptionClassName' => GuardianValidationException::class,
             ],
             'actual class name - real class name, needle - not empty array, custom rule validation exception - not null' => [
                 'value' => [123, 321, 0,],
@@ -195,7 +193,7 @@ class InstanceofRuleGuardianTest extends TestCase
                 'value' => new stdClass(),
                 'expectedClassName' => '',
                 'customRuleValidationException' => null,
-                'expectedExceptionClassName' => NotInstanceofException::class,
+                'expectedExceptionClassName' => GuardianValidationException::class,
             ],
             'actual class name - empty string, needle - object, custom rule validation exception - not null' => [
                 'value' => new stdClass(),
@@ -207,7 +205,7 @@ class InstanceofRuleGuardianTest extends TestCase
                 'value' => new stdClass(),
                 'expectedClassName' => 'foo',
                 'customRuleValidationException' => null,
-                'expectedExceptionClassName' => NotInstanceofException::class,
+                'expectedExceptionClassName' => GuardianValidationException::class,
             ],
             'actual class name - not empty string, needle - object, custom rule validation exception - not null' => [
                 'value' => new stdClass(),
@@ -226,11 +224,11 @@ class InstanceofRuleGuardianTest extends TestCase
         $value,
         string $expectedClassName
     ): void {
-        $this->expectException(NotInstanceofException::class);
+        $this->expectException(GuardianValidationException::class);
 
         try {
             $this->guardian->check($value, $expectedClassName);
-        } catch (NotInstanceofException $exception) {
+        } catch (GuardianValidationException $exception) {
             self::assertSame('instanceof_rule', $exception->getRuleCode());
             throw $exception;
         }
@@ -292,7 +290,7 @@ class InstanceofRuleGuardianTest extends TestCase
 
     public function testFailedCheckCauseGuardianThrowsGuardianExecutingRuleException(): void
     {
-        $this->expectException(ExecutingRuleException::class);
+        $this->expectException(GuardianExecutingRuleException::class);
 
         $guardian = new InstanceofRuleGuardian(
             $this->getGuardianThrowsExceptionOnCheck(GuardianExecutingRuleException::class)
@@ -303,7 +301,7 @@ class InstanceofRuleGuardianTest extends TestCase
 
     public function testFailedCheckCauseGuardianThrowsNotExpectedException(): void
     {
-        $this->expectException(ExecutingCheckException::class);
+        $this->expectException(Throwable::class);
 
         $guardian = new InstanceofRuleGuardian(
             $this->getGuardianThrowsExceptionOnCheck(Throwable::class)

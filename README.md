@@ -23,8 +23,6 @@ This package is built on top of:
 - 🔹 Uses `aegisora/guardian` internally
 - 🔹 Uses `aegisora/instanceof-rule` internally
 - 🔹 Supports custom validation exceptions
-- 🔹 Provides package-specific exception types
-- 🔹 Keeps rule execution errors separated from validation errors
 - 🔹 Fully compatible with the Aegisora ecosystem
 - 🔹 Ready to use out of the box
 
@@ -59,9 +57,9 @@ Instead of manually creating `InstanceofRule` and passing it to `Guardian`, you 
 ## 🏗️ Basic Usage
 
 ```php
+use Aegisora\Guardian\Exceptions\GuardianValidationException;
 use Aegisora\Guardian\Guardian;
 use Aegisora\RuleGuardians\InstanceofRule\InstanceofRuleGuardian;
-use Aegisora\RuleGuardians\InstanceofRule\Exceptions\NotInstanceofException;
 
 class User {}
 
@@ -72,7 +70,7 @@ $instanceofRuleGuardian = new InstanceofRuleGuardian($guardian);
 try {
     $instanceofRuleGuardian->check(new User(), User::class);
     // value is instance of User
-} catch (NotInstanceofException $exception) {
+} catch (GuardianValidationException $exception) {
     // value is not instance of User
 }
 ```
@@ -137,49 +135,41 @@ final class UserService
 
 ## 🚨 Exceptions
 
-This package provides dedicated exceptions for predictable error handling.
+This package does not define its own exception types. All errors are raised by the underlying `aegisora/guardian` package.
 
-All exceptions extend the abstract base class
-`Aegisora\RuleGuardians\InstanceofRule\Exceptions\InstanceofRuleGuardianException`,
-so you can catch every error raised by this package with a single `catch`:
+Both exceptions extend the abstract base class
+`Aegisora\Guardian\Exceptions\GuardianException`,
+so you can catch every validation error with a single `catch`:
 
 ```php
-use Aegisora\RuleGuardians\InstanceofRule\Exceptions\InstanceofRuleGuardianException;
+use Aegisora\Guardian\Exceptions\GuardianException;
 
 try {
     $instanceofRuleGuardian->check($value, User::class);
-} catch (InstanceofRuleGuardianException $exception) {
-    // handles NotInstanceofException, ExecutingRuleException and ExecutingCheckException
+} catch (GuardianException $exception) {
+    // handles GuardianValidationException and GuardianExecutingRuleException
 }
 ```
 
-### `NotInstanceofException`
+### `GuardianValidationException`
 
 Thrown when validation fails and no custom exception is provided.
 
 ```php
-use Aegisora\RuleGuardians\InstanceofRule\Exceptions\NotInstanceofException;
+use Aegisora\Guardian\Exceptions\GuardianValidationException;
 
 try {
     $instanceofRuleGuardian->check(new \stdClass(), User::class);
-} catch (NotInstanceofException $exception) {
-    echo $exception->getRuleCode();
+} catch (GuardianValidationException $exception) {
+    echo $exception->getRuleCode(); // "instanceof_rule"
 }
 ```
 
-### `ExecutingRuleException`
+### `GuardianExecutingRuleException`
 
 Thrown when the underlying rule execution fails.
 
-Internally, `Guardian` converts rule execution failures into `GuardianExecutingRuleException`. This package wraps it into:
-
-`Aegisora\RuleGuardians\InstanceofRule\Exceptions\ExecutingRuleException`
-
-### `ExecutingCheckException`
-
-Thrown when an unexpected error occurs during the shortcut check process.
-
-`Aegisora\RuleGuardians\InstanceofRule\Exceptions\ExecutingCheckException`
+`Aegisora\Guardian\Exceptions\GuardianExecutingRuleException`
 
 ---
 
@@ -204,9 +194,9 @@ Parameters:
 - `$exception` *(?\Throwable, default `null`)* — optional custom exception thrown on validation failure
 
 Returns `void`. The method communicates results through exceptions only — it returns nothing on success and throws on failure:
-- `NotInstanceofException` — validation failed and no custom exception was provided
-- `ExecutingRuleException` — the underlying rule failed to execute
-- `ExecutingCheckException` — an unexpected error occurred during the check
+- `GuardianValidationException` — validation failed and no custom exception was provided
+- `GuardianExecutingRuleException` — the underlying rule failed to execute
+- the provided custom exception — validation failed and a custom exception was passed
 
 Example:
 
@@ -231,8 +221,8 @@ Flow:
 2. `InstanceofRule::create($targetClassName)` is created
 3. `Guardian` executes the rule
 4. If validation succeeds, execution continues normally
-5. If validation fails, custom exception or `NotInstanceofException` is thrown
-6. If rule execution fails, `ExecutingRuleException` is thrown
+5. If validation fails, custom exception or `GuardianValidationException` is thrown
+6. If rule execution fails, `GuardianExecutingRuleException` is thrown
 
 Internal flow:
 
